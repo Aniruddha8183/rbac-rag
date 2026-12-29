@@ -1,0 +1,10 @@
+[project]
+name = "rbac-rag"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "groq>=1.7.0",
+    "python-dotenv>=1.2.5",
+    "qdrant-client>=1.21.0",
+    "sentence-transformers>=6.3.0",
+]
