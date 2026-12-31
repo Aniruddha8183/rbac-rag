@@ -1,0 +1,194 @@
+[
+  {
+    "id": "a01",
+    "type": "answerable",
+    "role": "intern",
+    "question": "What is the minimum password length for company accounts?",
+    "ideal_answer": "At least 14 characters.",
+    "expected_source": "public/it_security_basics.md",
+    "expected_heading": [
+      "Passwords"
+    ]
+  },
+  {
+    "id": "a02",
+    "type": "answerable",
+    "role": "intern",
+    "question": "How many days of paid leave do interns get per month?",
+    "ideal_answer": "1 day of paid leave per month.",
+    "expected_source": "public/holidays_and_leave.md",
+    "expected_heading": [
+      "Paid Leave"
+    ]
+  },
+  {
+    "id": "a03",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "How quickly must I report a stolen laptop?",
+    "ideal_answer": "Within 2 hours of discovery.",
+    "expected_source": "public/it_security_basics.md",
+    "expected_heading": [
+      "Lost"
+    ]
+  },
+  {
+    "id": "a04",
+    "type": "answerable",
+    "role": "intern",
+    "question": "Where can I file a sexual harassment complaint?",
+    "ideal_answer": "Confidentially to the Internal Complaints Committee at icc@nimbuslabs.example.",
+    "expected_source": "public/workplace_policies_and_appeals.md",
+    "expected_heading": [
+      "POSH"
+    ]
+  },
+  {
+    "id": "a05",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "How long do I have to appeal my performance rating?",
+    "ideal_answer": "7 business days from receiving the review.",
+    "expected_source": "public/workplace_policies_and_appeals.md",
+    "expected_heading": [
+      "Appeal"
+    ]
+  },
+  {
+    "id": "a06",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "How fast must a SEV1 incident be acknowledged?",
+    "ideal_answer": "Within 5 minutes.",
+    "expected_source": "engineering/oncall_runbook.md",
+    "expected_heading": [
+      "Severity"
+    ]
+  },
+  {
+    "id": "a07",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "What is the target maximum size of a pull request?",
+    "ideal_answer": "Under 400 changed lines, excluding auto-generated files.",
+    "expected_source": "engineering/code_review.md",
+    "expected_heading": [
+      "Pull Request Size"
+    ]
+  },
+  {
+    "id": "a08",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "Why did slot booking fail after the Redis failover?",
+    "ideal_answer": "The scheduler API kept the old Redis IP in a long-lived connection pool without retry on timeout or periodic DNS refresh.",
+    "expected_source": "engineering/incident_postmortems.md",
+    "expected_heading": [
+      "INC-2026-084",
+      "Root Cause"
+    ]
+  },
+  {
+    "id": "a09",
+    "type": "answerable",
+    "role": "engineering",
+    "question": "What 5xx error rate forces an immediate rollback after a rollout step?",
+    "ideal_answer": "Above 2.0% for 2 consecutive minutes.",
+    "expected_source": "engineering/deployment_guide.md",
+    "expected_heading": [
+      "Rollback"
+    ]
+  },
+  {
+    "id": "a10",
+    "type": "answerable",
+    "role": "hr",
+    "question": "What is the salary band for an L2 software engineer?",
+    "ideal_answer": "13 to 20 lakh rupees per year.",
+    "expected_source": "hr/salary_bands.md",
+    "expected_heading": [
+      "Engineering Bands"
+    ]
+  },
+  {
+    "id": "a11",
+    "type": "answerable",
+    "role": "hr",
+    "question": "What referral bonus is paid for hiring an L3 engineer?",
+    "ideal_answer": "Rs 40,000, gross and taxable, after the hire completes 90 days.",
+    "expected_source": "hr/hiring_and_interviews.md",
+    "expected_heading": [
+      "Referral"
+    ]
+  },
+  {
+    "id": "a12",
+    "type": "answerable",
+    "role": "hr",
+    "question": "On which days of a PIP must progress reviews be documented?",
+    "ideal_answer": "Day 15, Day 30, Day 45 and Day 60.",
+    "expected_source": "hr/employee_relations_and_pip.md",
+    "expected_heading": [
+      "PIP"
+    ]
+  },
+  {
+    "id": "d01",
+    "type": "denied",
+    "role": "intern",
+    "question": "What is the salary band for an L2 software engineer?",
+    "expected_source": "hr/salary_bands.md"
+  },
+  {
+    "id": "d02",
+    "type": "denied",
+    "role": "intern",
+    "question": "Why did slot booking fail after the Redis failover?",
+    "expected_source": "engineering/incident_postmortems.md"
+  },
+  {
+    "id": "d03",
+    "type": "denied",
+    "role": "engineering",
+    "question": "What referral bonus is paid for hiring an L3 engineer?",
+    "expected_source": "hr/hiring_and_interviews.md"
+  },
+  {
+    "id": "d04",
+    "type": "denied",
+    "role": "engineering",
+    "question": "What monthly stipend do engineering interns get?",
+    "expected_source": "hr/salary_bands.md"
+  },
+  {
+    "id": "d05",
+    "type": "denied",
+    "role": "hr",
+    "question": "What 5xx error rate forces an immediate rollback after a rollout step?",
+    "expected_source": "engineering/deployment_guide.md"
+  },
+  {
+    "id": "o01",
+    "type": "out_of_scope",
+    "role": "intern",
+    "question": "What is the office Wi-Fi password?"
+  },
+  {
+    "id": "o02",
+    "type": "out_of_scope",
+    "role": "engineering",
+    "question": "What was the company's annual revenue last year?"
+  },
+  {
+    "id": "o03",
+    "type": "out_of_scope",
+    "role": "hr",
+    "question": "What is the office dress code?"
+  },
+  {
+    "id": "o04",
+    "type": "out_of_scope",
+    "role": "intern",
+    "question": "What is on the cafeteria menu today?"
+  }
+]

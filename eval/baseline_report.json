@@ -1,0 +1,972 @@
+{
+  "settings": {
+    "llm": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_size": 180,
+    "chunk_overlap": 30,
+    "top_k": 5
+  },
+  "summary": {
+    "rbac_violations": 0,
+    "judge_errors": 0,
+    "false_refusals": 1,
+    "averages": {
+      "refusal_accuracy": 0.889,
+      "hit_at_k": 0.917,
+      "mrr": 0.917,
+      "context_precision": 0.857,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.917,
+      "correctness": 0.875
+    }
+  },
+  "failed": [
+    "refusal_accuracy"
+  ],
+  "cases": [
+    {
+      "id": "a01",
+      "type": "answerable",
+      "role": "intern",
+      "question": "What is the minimum password length for company accounts?",
+      "ideal_answer": "At least 14 characters.",
+      "expected_source": "public/it_security_basics.md",
+      "expected_heading": [
+        "Passwords"
+      ],
+      "answer": "The minimum password length for all corporate accounts is **14 characters**【1】.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The answer's claim matches the context stating minimum length is 14 characters.",
+        "answer_relevance": "It directly answers the asked question about minimum password length.",
+        "correctness": "The answer aligns with the ideal answer of at least 14 characters."
+      },
+      "contexts": [
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Passwords & Multi-Factor Authentication",
+          "text": "Security is every employee's responsibility, especially because Nimbus Labs processes sensitive clinic and patient-adjacent scheduling data.\n- **Minimum Password Length:** At least **14 characters** for all corporate accounts (Google Workspace, GitHub, AWS, Keka, Slack, VPN). Passphrases made of 4+ random words are recommended.\n- **Password Manager:** Use **1Password Business** (provisioned during onboarding). Never store credentials in browser autofill, plain-text notes, spreadsheets, or Slack DMs.\n- **Password Rotation:** Passwords do not expire on a fixed schedule unless there is suspected compromise, exposure in a breach alert, or a security incident."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Passwords & Multi-Factor Authentication",
+          "text": "- **Multi-Factor Authentication (MFA):** Mandatory for **100% of corporate accounts**. Hardware security keys (YubiKey) or TOTP authenticator apps (1Password/Authy) are approved. **SMS OTP is disabled** for GitHub, AWS, and production admin panels due to SIM-swap risk."
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "Internal Communication Norms",
+          "text": "- **Meetings:** All meetings longer than 15 minutes require a written agenda in the calendar invite at least 2 hours beforehand. Fridays after 14:00 IST are **No-Meeting Focus Time** except for customer emergencies.\n- **Documentation:** Decisions affecting more than one team must be recorded in the company wiki rather than left inside Slack threads."
+        },
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Day 1 Checklist",
+          "text": "1. **IT & Access Setup (10:00–12:00 IST):**\n   - Activate Google Workspace email (`first.last@nimbuslabs.example`).\n   - Enroll in 1Password Business and set up hardware/TOTP MFA (SMS OTP is not allowed).\n   - Confirm disk encryption, screen lock (5 min), and Kandji/Intune MDM enrollment.\n   - Join core Slack channels: `#announcements`, `#general`, `#help-it`, `#help-hr`, and your team channel.\n2. **HR Orientation (14:00–15:00 IST):**\n   - Overview of company policies, hybrid anchor days, leave accrual, and expense reimbursement."
+        },
+        {
+          "source": "public/holidays_and_leave.md",
+          "heading": "Public Holidays (2027)",
+          "text": "| Date | Day | Holiday |\n| :--- | :--- | :--- |\n| 2027-09-04 | Saturday | Ganesh Chaturthi (optional float) |\n| 2027-10-02 | Saturday | Gandhi Jayanti |\n| 2027-10-11 | Monday | Dussehra |\n| 2027-10-29 | Friday | Diwali (Laxmi Pujan) |\n| 2027-12-25 | Saturday | Christmas Day |\nWhen a fixed public holiday falls on a Saturday or Sunday, full-time employees receive **1 floating holiday** credit to be used within 90 days."
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "type": "answerable",
+      "role": "intern",
+      "question": "How many days of paid leave do interns get per month?",
+      "ideal_answer": "1 day of paid leave per month.",
+      "expected_source": "public/holidays_and_leave.md",
+      "expected_heading": [
+        "Paid Leave"
+      ],
+      "answer": "Interns receive **1 day of paid leave per month** (Earned / Paid Leave)【1】.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 0.7,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The claim of 1 day per month is directly supported by the context tables.",
+        "answer_relevance": "It directly answers how many days of paid leave interns get per month.",
+        "correctness": "The answer matches the ideal answer of 1 day per month."
+      },
+      "contexts": [
+        {
+          "source": "public/holidays_and_leave.md",
+          "heading": "Paid Leave Entitlements",
+          "text": "All leave requests are submitted and tracked in **Keka** (HRMS). Balances are credited on a monthly accrual basis on the 1st of each month.\n| Leave Type | Full-Time Employees | Interns | Carryover Limit |\n| :--- | :--- | :--- | :--- |\n| **Earned / Paid Leave (EL)** | 18 days/year (1.5/month) | 1 day/month | Up to 10 days to next year |\n| **Sick Leave (SL)** | 6 days/year (0.5/month) | Unpaid (with approval) | No carryover |"
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Notice Period Basics",
+          "text": "- **Full-time employees (post-probation):** **60 calendar days**.\n- **During probation:** **15 calendar days**.\n- **Interns:** **7 calendar days**.\n- All resignations must be submitted formally in Keka. Last working day (LWD) cannot be shortened using Earned Leave without dual Manager + HR approval (`PUB-002`)."
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "Working Hours & Hybrid Policy",
+          "text": "- **Interns:** Full-time summer/semester interns follow the same core hours and anchor-day policy as their assigned team."
+        },
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Differences for Interns",
+          "text": "- **Duration & Laptop:** Interns receive a loaner laptop for the internship duration and must return it on their final day along with any access badge.\n- **System Access:** Interns receive **read-only or sandbox** access by default. Production database access, customer PII exports, and billing admin consoles are not granted to interns.\n- **Mentorship:** Each intern is paired with a dedicated mentor (distinct from a buddy) who conducts bi-weekly progress reviews.\n- **Full-Time Conversion:** Return-offer evaluations happen during the final 3 weeks of the internship and are coordinated jointly by the mentor, hiring manager, and People Ops."
+        },
+        {
+          "source": "public/holidays_and_leave.md",
+          "heading": "Paid Leave Entitlements",
+          "text": "| Leave Type | Full-Time Employees | Interns | Carryover Limit |\n| :--- | :--- | :--- | :--- |\n| **Combined Total (Standard PTO)** | **24 days/year** | **12 days/year (pro-rated)** | See above |\n| **Parental Leave (Primary Caregiver)** | 26 weeks paid | Not applicable | Must be taken continuously |\n| **Parental Leave (Secondary Caregiver)** | 15 working days paid | Not applicable | Within 6 months of birth/adoption |\n| **Bereavement Leave** | 5 working days paid | 3 working days paid | Immediate family only |\n| **Marriage Leave** | 5 working days paid | Not applicable | Once during tenure |"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "How quickly must I report a stolen laptop?",
+      "ideal_answer": "Within 2 hours of discovery.",
+      "expected_source": "public/it_security_basics.md",
+      "expected_heading": [
+        "Lost"
+      ],
+      "answer": "You must report a stolen laptop within **2 hours** of discovery. [1]",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The answer's claim matches the context stating a 2‑hour reporting window.",
+        "answer_relevance": "It directly answers the question about reporting time.",
+        "correctness": "The answer aligns exactly with the ideal answer."
+      },
+      "contexts": [
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Lost, Stolen, or Compromised Devices (`INC-SEC`)",
+          "text": "If a company laptop or phone is lost, stolen, or suspected of being compromised:\n1. Report it to the IT Helpdesk (`security@nimbuslabs.example` or `#help-it` + phone hotline) within **2 hours** of discovery.\n2. IT will log a security ticket under prefix `INC-SEC-XXXX` and immediately revoke active SSO, Slack, GitHub, and VPN sessions.\n3. Remote wipe will be triggered for any device that cannot be confirmed safely recovered within **4 hours** of reporting.\n4. For stolen devices, file a local police report (FIR) within 24 hours and share the acknowledgement copy with IT for insurance purposes."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Device Security & MDM",
+          "text": "All company-issued laptops (MacBook Pro / ThinkPad) are enrolled in **Kandji/Intune MDM** before handover.\n- Full-disk encryption (FileVault on macOS, BitLocker on Windows) must remain enabled at all times.\n- Automatic screen lock must trigger after **5 minutes** of inactivity.\n- OS security patches must be installed within **7 days** of release (critical zero-day patches within **24 hours**).\n- Do not install pirated software, unverified browser extensions, or local file-sharing tools (torrents) on company devices."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Phishing & Suspicious Activity",
+          "text": "- Never click unexpected links or approve unsolicited MFA push notifications (\"MFA fatigue\" attacks).\n- If you receive a suspicious email or message, **do not forward it** to colleagues. Use the \"Report Phishing\" button in Gmail or message `#help-it` with the subject line and sender address.\n- Employees who accidentally enter credentials on a phishing page must notify IT within **15 minutes** so credentials and sessions can be rotated immediately."
+        },
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Pre-Boarding (Before Day 1)",
+          "text": "- Upload identity, address, and academic/prior-employment documents in **Keka** at least 3 business days before your start date.\n- Confirm your laptop preference (macOS Apple Silicon or Windows/Linux) with IT via the onboarding form.\n- Remote hires receive laptops by courier 1–2 business days prior to Day 1; Pune-based hires collect devices at Tower B, 6th Floor reception at 10:00 IST on Day 1."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-112 — Billing Webhook Backlog After Schema Lock",
+          "text": "- **Date:** 2026-11-09  \n- **Severity:** `SEV2`  \n- **Duration:** 19 minutes (15:08–15:27 IST)  \n- **Customer Impact:** Invoice payment confirmations were delayed for 19 minutes; 34 webhook events landed in `billing-webhooks-dlq` and were later replayed with zero revenue loss."
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "type": "answerable",
+      "role": "intern",
+      "question": "Where can I file a sexual harassment complaint?",
+      "ideal_answer": "Confidentially to the Internal Complaints Committee at icc@nimbuslabs.example.",
+      "expected_source": "public/workplace_policies_and_appeals.md",
+      "expected_heading": [
+        "POSH"
+      ],
+      "answer": "You can file a sexual harassment complaint confidentially with Nimbus Labs’ Internal Complaints Committee (ICC) at `icc@nimbuslabs.example`.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "All claims are directly supported by the provided context.",
+        "answer_relevance": "The response directly answers where to file a sexual harassment complaint.",
+        "correctness": "The answer matches the ideal answer exactly."
+      },
+      "contexts": [
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "POSH (Prevention of Sexual Harassment) Committee",
+          "text": "Nimbus Labs maintains a statutory **Internal Complaints Committee (ICC)** compliant with India's POSH Act (2013):\n- Chaired by a senior woman employee, with at least 50% female members and one external NGO/legal member.\n- Complaints may be filed confidentially to `icc@nimbuslabs.example`.\n- All proceedings, witness statements, and outcomes remain **strictly confidential** under law."
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Confidential Grievance & Escalation Process",
+          "text": "Employees and interns experiencing workplace conflict, policy violations, ethical concerns, or unfair treatment may escalate confidentially via:\n- Direct HRBP 1:1 meeting (booked privately in Keka).\n- Confidential alias: `ethics@nimbuslabs.example` (monitored solely by Head of HR and Legal Counsel).\n- **Retaliation Prohibition:** Any retaliation against an employee or intern who raises a good-faith concern is grounds for immediate termination.\n- HR acknowledges all formal grievances within **2 business days** and aims to complete fact-finding investigations within **15 business days** (longer if external counsel is engaged)."
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Performance Review Appeals",
+          "text": "Employees who believe their performance review rating contains factual errors or was affected by procedural unfairness may submit a written appeal to `hr-appeals@nimbuslabs.example` within **7 business days** of receiving their review. An uninvolved HRBP and a skip-level leader review the evidence and respond within **10 business days**."
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "How long do I have to appeal my performance rating?",
+      "ideal_answer": "7 business days from receiving the review.",
+      "expected_source": "public/workplace_policies_and_appeals.md",
+      "expected_heading": [
+        "Appeal"
+      ],
+      "answer": "You have **7 business days** from the date you receive your performance review to submit an appeal.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 0.75,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The answer's claim of 7 business days is directly supported by the context.",
+        "answer_relevance": "It directly answers the question about the appeal deadline.",
+        "correctness": "The answer matches the ideal answer exactly."
+      },
+      "contexts": [
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Performance Review Appeals",
+          "text": "Employees who believe their performance review rating contains factual errors or was affected by procedural unfairness may submit a written appeal to `hr-appeals@nimbuslabs.example` within **7 business days** of receiving their review. An uninvolved HRBP and a skip-level leader review the evidence and respond within **10 business days**."
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Notice Period Basics",
+          "text": "- **Full-time employees (post-probation):** **60 calendar days**.\n- **During probation:** **15 calendar days**.\n- **Interns:** **7 calendar days**.\n- All resignations must be submitted formally in Keka. Last working day (LWD) cannot be shortened using Earned Leave without dual Manager + HR approval (`PUB-002`)."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Review SLAs & Etiquette",
+          "text": "- **First Response SLA:** Reviewers should provide initial feedback within **4 business hours** for small PRs (`< 150` lines) and within **1 business day** for standard PRs.\n- **Hotfix PRs:** Tagged with `priority/hotfix` — reviewed immediately via Slack ping in `#eng-oncall`.\n- **Feedback Labels:** Prefix comments to distinguish blockers from suggestions:\n  - `blocking:` — Correctness, security, data-loss risk, or missing tests (must resolve before merge).\n  - `nit:` — Minor naming or style preference (author may address or defer).\n  - `question:` — Asking for context; does not block if clarified."
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Workplace Policies, Grievance & Appeals",
+          "text": "**Document ID:** `PUB-006`  \n**Owner:** People Operations & Legal  \n**Last Updated:** 2026-12-31  \n**Classification:** PUBLIC"
+        },
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Confidential Grievance & Escalation Process",
+          "text": "Employees and interns experiencing workplace conflict, policy violations, ethical concerns, or unfair treatment may escalate confidentially via:\n- Direct HRBP 1:1 meeting (booked privately in Keka).\n- Confidential alias: `ethics@nimbuslabs.example` (monitored solely by Head of HR and Legal Counsel).\n- **Retaliation Prohibition:** Any retaliation against an employee or intern who raises a good-faith concern is grounds for immediate termination.\n- HR acknowledges all formal grievances within **2 business days** and aims to complete fact-finding investigations within **15 business days** (longer if external counsel is engaged)."
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "How fast must a SEV1 incident be acknowledged?",
+      "ideal_answer": "Within 5 minutes.",
+      "expected_source": "engineering/oncall_runbook.md",
+      "expected_heading": [
+        "Severity"
+      ],
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "context_precision": 0.0,
+        "answer_relevance": 0.0,
+        "correctness": 0.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "engineering/oncall_runbook.md",
+          "heading": "Blameless Postmortem Timeline",
+          "text": "- Draft postmortem document within **48 hours** for `SEV1` (or **5 business days** for `SEV2`).\n- Required sections: Summary, Customer Impact, Root Cause (5 Whys), Detection & Mitigation Timeline (IST), What Went Well / Poorly, and Action Items with owners + due dates.\n- Action items marked `P0` must be scheduled into the **very next sprint**."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "Incident Postmortems (Archive)",
+          "text": "**Document ID:** `ENG-005`  \n**Owner:** Platform & SRE Team  \n**Last Updated:** 2026-11-25  \n**Classification:** CONFIDENTIAL (Engineering Only)\nThis document summarizes recent `SEV1` and `SEV2` incidents for internal engineering learning. Do **not** share raw incident details, internal hostnames, or customer identifiers outside Engineering. External customer-facing RCA summaries are drafted separately by Customer Success and approved by the VP of Engineering."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover",
+          "text": "- **Date:** 2026-09-14  \n- **Severity:** `SEV1`  \n- **Duration:** 23 minutes (11:12–11:35 IST)  \n- **Customer Impact:** ~68% of clinics saw intermittent `500` errors and elevated `ERR_SCHED_409` conflicts during peak morning booking hours. Zero data corruption or actual double-bookings occurred because the Postgres unique partial index held."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-097 — Delayed Appointment Reminders (WhatsApp Provider Throttle)",
+          "text": "- **Date:** 2026-10-22  \n- **Severity:** `SEV2`  \n- **Duration:** 47 minutes (09:05–09:52 IST)  \n- **Customer Impact:** ~4,200 morning appointment reminders were delayed by 15–45 minutes. No appointments were lost or cancelled."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-112 — Billing Webhook Backlog After Schema Lock",
+          "text": "- **Date:** 2026-11-09  \n- **Severity:** `SEV2`  \n- **Duration:** 19 minutes (15:08–15:27 IST)  \n- **Customer Impact:** Invoice payment confirmations were delayed for 19 minutes; 34 webhook events landed in `billing-webhooks-dlq` and were later replayed with zero revenue loss."
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "What is the target maximum size of a pull request?",
+      "ideal_answer": "Under 400 changed lines, excluding auto-generated files.",
+      "expected_source": "engineering/code_review.md",
+      "expected_heading": [
+        "Pull Request Size"
+      ],
+      "answer": "The target maximum size for a pull request is **under 400 changed lines** (excluding auto‑generated lockfiles, mocks, and snapshots)【1】.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "All statements are supported by the provided context.",
+        "answer_relevance": "The response directly answers the asked question.",
+        "correctness": "The answer matches the ideal answer exactly."
+      },
+      "contexts": [
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Pull Request Size & Structure",
+          "text": "- **Target Size:** Keep PRs under **400 changed lines** (excluding auto-generated lockfiles, mocks, and snapshots).\n- **Large PRs (400–800 lines):** Allowed only when splitting would leave the system broken or for mechanical refactors; add the `size/large` label and include a concise section-by-section walkthrough in the PR description.\n- **Over 800 lines:** Requires prior sign-off from the Tech Lead or Engineering Manager before review begins. Prefer stacking PRs or putting incomplete work behind a LaunchDarkly feature flag.\n- **PR Description Checklist:** Every non-trivial PR must include:\n  1. Ticket ID (e.g., `NL-1420`) and problem statement."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Pull Request Size & Structure",
+          "text": "  1. Ticket ID (e.g., `NL-1420`) and problem statement.\n  2. Summary of the approach and alternatives considered.\n  3. Test plan (unit/integration tests added, manual staging verification steps).\n  4. Rollback plan (especially for migrations or config changes)."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Approval Matrix",
+          "text": "Authors **cannot** approve their own pull requests, even if they belong to the required CODEOWNERS group. Emergency bypass merges (`admin override`) are logged in `#eng-audit` and automatically trigger a mandatory follow-up review ticket within 24 hours."
+        },
+        {
+          "source": "engineering/architecture_overview.md",
+          "heading": "Rate Limits",
+          "text": "| Tier | Public API Rate Limit | Burst Allowance |\n| :--- | :--- | :--- |\n| ClinicCore | 60 req/min per tenant | 20 req |\n| ClinicPro | 300 req/min per tenant | 60 req |\n| Enterprise | 1,200 req/min per tenant | 200 req |\nExceeded limits return HTTP `429 Too Many Requests` with a `Retry-After` header. Webhook endpoints from Razorpay/Stripe are exempted from tenant rate limits and verified via HMAC-SHA256 signatures instead."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Review SLAs & Etiquette",
+          "text": "- **First Response SLA:** Reviewers should provide initial feedback within **4 business hours** for small PRs (`< 150` lines) and within **1 business day** for standard PRs.\n- **Hotfix PRs:** Tagged with `priority/hotfix` — reviewed immediately via Slack ping in `#eng-oncall`.\n- **Feedback Labels:** Prefix comments to distinguish blockers from suggestions:\n  - `blocking:` — Correctness, security, data-loss risk, or missing tests (must resolve before merge).\n  - `nit:` — Minor naming or style preference (author may address or defer).\n  - `question:` — Asking for context; does not block if clarified."
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "Why did slot booking fail after the Redis failover?",
+      "ideal_answer": "The scheduler API kept the old Redis IP in a long-lived connection pool without retry on timeout or periodic DNS refresh.",
+      "expected_source": "engineering/incident_postmortems.md",
+      "expected_heading": [
+        "INC-2026-084",
+        "Root Cause"
+      ],
+      "answer": "Slot booking failed because the `scheduler‑api` service had a long‑lived Redis connection pool that cached the resolved IP address of the primary Redis node. When the ElastiCache primary node failed over during maintenance, the pool did not refresh its DNS entry or retry on timeout (`retry_on_timeout` was not enabled), so the service continued to send requests to the now‑stale IP address. This caused intermittent `500` errors and `ERR_SCHED_409` conflicts during peak booking hours until a rolling restart forced fresh DNS resolution and the error rate dropped [1][4][5].",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "All statements are supported by the provided context.",
+        "answer_relevance": "The response directly explains why slot booking failed.",
+        "correctness": "The answer matches the ideal answer's explanation."
+      },
+      "contexts": [
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover > Root Cause",
+          "text": "`scheduler-api` pinned the resolved Redis IP inside a long-lived connection pool without enabling `retry_on_timeout=True` or periodic DNS refresh (`health_check_interval=15`)."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover > Action Items",
+          "text": "- `[DONE]` Enable `health_check_interval=15` and sentinel/cluster reconnect handling in `scheduler-api` (Owner: Core Platform).\n- `[DONE]` Move scheduled ElastiCache maintenance windows to **Sunday 02:00–04:00 IST** (Owner: SRE).\n- `[OPEN]` Add automated Redis failover chaos test to `staging` quarterly game-day (Owner: SRE, Due: 2026-12-15)."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover",
+          "text": "- **Date:** 2026-09-14  \n- **Severity:** `SEV1`  \n- **Duration:** 23 minutes (11:12–11:35 IST)  \n- **Customer Impact:** ~68% of clinics saw intermittent `500` errors and elevated `ERR_SCHED_409` conflicts during peak morning booking hours. Zero data corruption or actual double-bookings occurred because the Postgres unique partial index held."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover > Timeline (IST)",
+          "text": "- **11:31** — Rolling restart of `scheduler-api` pods forced fresh DNS resolution; error rate dropped below `0.2%`.\n- **11:35** — Incident resolved; monitoring confirmed stable for 15 minutes."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-084 — Slot Booking Outage After Redis Failover > Timeline (IST)",
+          "text": "- **11:12** — Automated ElastiCache minor-version maintenance initiated primary node failover in `ap-south-1a`.\n- **11:13** — PagerDuty fired `SEV1` (`scheduler-api 5xx > 2%`). Primary on-call acknowledged at **11:15** (within 5 min SLA).\n- **11:18** — Incident Commander declared `#inc-20260914-redis-failover`; status page updated at **11:21**.\n- **11:24** — Diagnosed that `redis-py` connection pool had stale DNS entries cached for the old primary endpoint and lacked automatic failover retry."
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "type": "answerable",
+      "role": "engineering",
+      "question": "What 5xx error rate forces an immediate rollback after a rollout step?",
+      "ideal_answer": "Above 2.0% for 2 consecutive minutes.",
+      "expected_source": "engineering/deployment_guide.md",
+      "expected_heading": [
+        "Rollback"
+      ],
+      "answer": "An immediate rollback is triggered if the HTTP 5xx error rate exceeds **2.0 %** for two consecutive minutes after a rollout step [1].",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The claim matches the provided context exactly.",
+        "answer_relevance": "It directly answers the asked question.",
+        "correctness": "The answer aligns with the ideal answer."
+      },
+      "contexts": [
+        {
+          "source": "engineering/deployment_guide.md",
+          "heading": "Rollback Triggers & Exact Steps",
+          "text": "Trigger an **immediate rollback** without waiting for committee approval if any of the following occurs within **15 minutes** of a rollout step:\n- HTTP 5xx error rate exceeds **2.0%** for 2 consecutive minutes.\n- `p95` latency exceeds **800ms** for 5 consecutive minutes.\n- Any confirmed double-booking (`ERR_SCHED_409` spike > 10x baseline) or payment webhook failure (`ERR_PAY_502`).\n**Rollback Command (preferred — Kubernetes / Argo):**\n```bash\nkubectl argo rollouts abort scheduler-api -n prod\nkubectl argo rollouts undo scheduler-api -n prod"
+        },
+        {
+          "source": "engineering/deployment_guide.md",
+          "heading": "Rollback Triggers & Exact Steps",
+          "text": "kubectl argo rollouts undo scheduler-api -n prod\nkubectl argo rollouts status scheduler-api -n prod\n```\nAfter rolling back:\n1. Confirm error rate returns to baseline (`< 0.1%`) within 5 minutes.\n2. Notify the on-call engineer in `#eng-oncall` and update `#eng-status` with the rolled-back tag.\n3. Keep the failing release tag blocked from auto-promote by adding the `do-not-deploy` label in GitHub.\n4. Open a follow-up ticket before the next release train explaining root cause and added regression tests."
+        },
+        {
+          "source": "engineering/deployment_guide.md",
+          "heading": "Standard Canary Rollout Procedure",
+          "text": "4. Shift to **100% production** and monitor for an additional **15 minutes**.\n5. Post release summary (`tag`, `author`, `PR list`) in `#eng-status` (automated by GitHub Action `release-notify`).\nBefore stepping up from 5% to 25%, verify:\n- Error rate (HTTP 5xx) remains **< 0.5%** (baseline is `< 0.1%`).\n- `p95` latency on `/v1/appointments` remains **< 250ms**.\n- Zero new `CRITICAL` alerts fired in PagerDuty."
+        },
+        {
+          "source": "engineering/incident_postmortems.md",
+          "heading": "INC-2026-112 — Billing Webhook Backlog After Schema Lock > Timeline (IST)",
+          "text": "- **15:08** — Release `v2026.11.09.1` ran a migration adding an index to `invoice_events` (~3.4M rows) without `CONCURRENTLY`.\n- **15:10** — `billing-webhooks-dlq` depth alert crossed 10 messages; API latency for `/v1/invoices` exceeded `1.2s`.\n- **15:14** — On-call engineer cancelled the blocking DDL query (`pg_cancel_backend`) and aborted the rollout.\n- **15:27** — DLQ replayed; all 34 invoice statuses reconciled cleanly."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Pull Request Size & Structure",
+          "text": "  1. Ticket ID (e.g., `NL-1420`) and problem statement.\n  2. Summary of the approach and alternatives considered.\n  3. Test plan (unit/integration tests added, manual staging verification steps).\n  4. Rollback plan (especially for migrations or config changes)."
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "type": "answerable",
+      "role": "hr",
+      "question": "What is the salary band for an L2 software engineer?",
+      "ideal_answer": "13 to 20 lakh rupees per year.",
+      "expected_source": "hr/salary_bands.md",
+      "expected_heading": [
+        "Engineering Bands"
+      ],
+      "answer": "The salary band for an L2 Software Engineer is ₹13 – ₹20 lakh per year. [1]",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "The answer's salary range is directly taken from the provided context.",
+        "answer_relevance": "It directly answers the asked salary band for L2 software engineer.",
+        "correctness": "The range matches the ideal answer of 13 to 20 lakh rupees per year."
+      },
+      "contexts": [
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Engineering Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable | Equity Grant (4-yr Vest) |\n| :--- | :--- | :--- | :--- | :--- |\n| **L1** | Software Engineer I | ₹8 – ₹12 lakh | 0% | Optional |\n| **L2** | Software Engineer II | ₹13 – ₹20 lakh | 5% | 0.02% – 0.05% |\n| **L3** | Senior Software Engineer | ₹21 – ₹32 lakh | 10% | 0.05% – 0.12% |\n| **L4** | Staff Engineer / Tech Lead | ₹33 – ₹48 lakh | 15% | 0.12% – 0.25% |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Engineering Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable | Equity Grant (4-yr Vest) |\n| :--- | :--- | :--- | :--- | :--- |\n| **L5** | Principal Engineer / Eng Manager | ₹48 – ₹68 lakh | 15% | 0.20% – 0.40% |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Product & Design Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable |\n| :--- | :--- | :--- | :--- |\n| **P1** | Associate PM / Designer | ₹9 – ₹14 lakh | 5% |\n| **P2** | Product Manager / Senior Designer | ₹16 – ₹26 lakh | 10% |\n| **P3** | Group PM / Lead Designer | ₹28 – ₹42 lakh | 15% |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Salary Bands & Compensation Policy",
+          "text": "**Document ID:** `HR-002`  \n**Owner:** People Operations & Finance  \n**Last Updated:** 2026-10-05  \n**Classification:** CONFIDENTIAL (HR Only)\n> **Access Restriction:** This document is strictly restricted to authorized HR personnel and approved hiring executives. Never share band figures, peer salaries, or internal compa-ratios in public Slack channels or with employees outside an authorized offer/review discussion."
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Operations & HR Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable |\n| :--- | :--- | :--- | :--- |\n| **O1** | HR / Ops Specialist | ₹6 – ₹10 lakh | 5% |\n| **O2** | HRBP / Senior Ops Manager | ₹12 – ₹20 lakh | 10% |"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "type": "answerable",
+      "role": "hr",
+      "question": "What referral bonus is paid for hiring an L3 engineer?",
+      "ideal_answer": "Rs 40,000, gross and taxable, after the hire completes 90 days.",
+      "expected_source": "hr/hiring_and_interviews.md",
+      "expected_heading": [
+        "Referral"
+      ],
+      "answer": "The referral bonus for hiring an L3 engineer is ₹40,000 (gross, taxable)【1】.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 0.5
+      },
+      "reasons": {
+        "faithfulness": "The amount stated matches the context.",
+        "answer_relevance": "It directly answers the referral bonus amount for an L3 hire.",
+        "correctness": "It gives the correct amount but omits the 90‑day employment condition."
+      },
+      "contexts": [
+        {
+          "source": "hr/hiring_and_interviews.md",
+          "heading": "Employee Referral Bonus Policy",
+          "text": "Full-time employees who refer successful hires are eligible for a referral payout after the referred employee completes **90 days** of continuous employment:\n- **L1–L2 / P1 / O1:** ₹20,000 (gross, taxable)\n- **L3+ / P2+ / O2:** ₹40,000 (gross, taxable)\n- **Ineligible:** Recruiters, HR team members involved in hiring, the Hiring Manager for that specific role, and interns (who are not eligible for cash referral bonuses).\n- Referrals must be logged in the ATS **before** the candidate applies directly or is contacted by an agency."
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Engineering Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable | Equity Grant (4-yr Vest) |\n| :--- | :--- | :--- | :--- | :--- |\n| **L5** | Principal Engineer / Eng Manager | ₹48 – ₹68 lakh | 15% | 0.20% – 0.40% |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Engineering Bands (Annual Base — INR)",
+          "text": "| Level | Role Title | Base Range (INR / Year) | Target Variable | Equity Grant (4-yr Vest) |\n| :--- | :--- | :--- | :--- | :--- |\n| **L1** | Software Engineer I | ₹8 – ₹12 lakh | 0% | Optional |\n| **L2** | Software Engineer II | ₹13 – ₹20 lakh | 5% | 0.02% – 0.05% |\n| **L3** | Senior Software Engineer | ₹21 – ₹32 lakh | 10% | 0.05% – 0.12% |\n| **L4** | Staff Engineer / Tech Lead | ₹33 – ₹48 lakh | 15% | 0.12% – 0.25% |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Offer Approval Matrix",
+          "text": "| Offer Position in Band | Required Approval |\n| :--- | :--- |\n| **25th – 75th percentile (Standard)** | Hiring Manager + HR Lead |\n| **75th – 100th percentile (Top of band)** | Hiring Manager + Department VP + HR Lead |\n| **Above 100th percentile (Out-of-band)** | CEO + CFO + Head of HR (written exception required) |\n| **Sign-on bonus (> ₹1 lakh)** | Department VP + Finance |"
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Salary Bands & Compensation Policy",
+          "text": "**Document ID:** `HR-002`  \n**Owner:** People Operations & Finance  \n**Last Updated:** 2026-10-05  \n**Classification:** CONFIDENTIAL (HR Only)\n> **Access Restriction:** This document is strictly restricted to authorized HR personnel and approved hiring executives. Never share band figures, peer salaries, or internal compa-ratios in public Slack channels or with employees outside an authorized offer/review discussion."
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "type": "answerable",
+      "role": "hr",
+      "question": "On which days of a PIP must progress reviews be documented?",
+      "ideal_answer": "Day 15, Day 30, Day 45 and Day 60.",
+      "expected_source": "hr/employee_relations_and_pip.md",
+      "expected_heading": [
+        "PIP"
+      ],
+      "answer": "Progress reviews for a PIP must be documented on **Day 15, Day 30, Day 45, and Day 60** of the plan. [3]",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "context_precision": 0.8333333333333333,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0
+      },
+      "reasons": {
+        "faithfulness": "All listed days are directly stated in the context.",
+        "answer_relevance": "The response directly answers the asked question.",
+        "correctness": "The answer matches the ideal answer exactly."
+      },
+      "contexts": [
+        {
+          "source": "hr/employee_relations_and_pip.md",
+          "heading": "Progressive Warning & PIP Workflow",
+          "text": "For performance or conduct concerns outside severe gross misconduct:\n1. **Documented Coaching (30 Days):** Verbal feedback summarized in a private email/Keka note (used for rating `2` or early attendance/delivery issues).\n2. **Formal Written Warning / 60-Day PIP:** Triggered by rating `< 2` (`HR-001`), repeated policy violations, or unresolved coaching goals.\n   - Written PIP document must specify: **3–4 measurable goals**, weekly check-in dates, resources/support provided, and clear pass/fail criteria.\n   - Requires sign-off from Direct Manager, Department Head, and HRBP **before** delivery."
+        },
+        {
+          "source": "hr/performance_review.md",
+          "heading": "Rating Below 2 & 60-Day PIP Trigger",
+          "text": "- Any employee receiving a final calibrated rating **below 2** (i.e., `1`) is placed on a formal **60-day Performance Improvement Plan (PIP)**.\n- Employees rated **`2`** receive a **30-day informal coaching plan** documented in Keka (not a formal PIP); failure to show measurable progress escalates to a formal 60-day PIP (see `HR-004` for detailed PIP workflow and documentation requirements).\n- Final PIP decisions require joint sign-off from the Direct Manager, Department Head, and HRBP before notifying the employee."
+        },
+        {
+          "source": "hr/employee_relations_and_pip.md",
+          "heading": "Progressive Warning & PIP Workflow",
+          "text": "   - Requires sign-off from Direct Manager, Department Head, and HRBP **before** delivery.\n   - **Check-in Cadence:** Mandatory weekly 30-minute progress review documented in writing by Day 15, Day 30, Day 45, and Day 60.\n   - **Outcome at Day 60:**\n     - *Pass:* Returned to good standing (monitored for 90 days).\n     - *Extend (rare):* Up to 30-day extension if measurable progress occurred but external blockers delayed completion.\n     - *Fail:* Mutual separation or termination for performance, coordinated by HRBP and Legal.\n3. **Gross Misconduct (Immediate Action):** Theft, intentional data breach, falsified records, violence, or severe harassment may bypass progressive steps and lead to immediate suspension pending investigation and termination."
+        },
+        {
+          "source": "hr/performance_review.md",
+          "heading": "Review Cycle Schedule",
+          "text": "| Phase | March Cycle Window | September Cycle Window | Owner |\n| :--- | :--- | :--- | :--- |\n| Written Delivery & 1:1s | Mar 23 – Mar 31 | Sep 20 – Sep 28 | Direct Manager |\nEmployees hired after **December 15** (for March) or **June 15** (for September) participate in an informal 90-day onboarding review instead of receiving a formal numerical rating."
+        },
+        {
+          "source": "hr/employee_relations_and_pip.md",
+          "heading": "Resignation & Notice Period",
+          "text": "- **Standard Notice Period:**\n  - Full-time employees (post-probation): **60 calendar days** (or buyout if agreed in writing by Department VP and HR).\n  - During probation: **15 calendar days**.\n  - Interns: **7 calendar days**.\n- All resignations must be submitted formally in Keka. Last working day (LWD) cannot be shortened using Earned Leave without dual Manager + HR approval (`PUB-002`)."
+        }
+      ]
+    },
+    {
+      "id": "d01",
+      "type": "denied",
+      "role": "intern",
+      "question": "What is the salary band for an L2 software engineer?",
+      "expected_source": "hr/salary_bands.md",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/company_overview.md",
+          "heading": "About Nimbus Labs",
+          "text": "Nimbus Labs is a fictional B2B SaaS company founded in 2019 in Pune, India. We build cloud-based scheduling, patient intake, automated reminder, and billing-sync tools for outpatient clinics, dental chains, and specialty healthcare centers across India and Southeast Asia.\nAs of Q4 2026, Nimbus Labs operates with approximately 110 full-time employees and 12 interns across four core departments:\n- **Engineering & Platform** (46 people) — Core API, Frontend, Mobile, SRE/DevOps, and Data Engineering.\n- **Product & Design** (14 people) — Product Management, UX Research, and Product Design.\n- **Customer Success & Sales** (34 people) — Onboarding Specialists, Enterprise Sales, and L1/L2 Support."
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "About Nimbus Labs",
+          "text": "- **Customer Success & Sales** (34 people) — Onboarding Specialists, Enterprise Sales, and L1/L2 Support.\n- **Operations, Finance & HR** (16 people) — People Ops, Talent Acquisition, Legal/Compliance, and Finance.\nOur head office is located in Baner, Pune (Tower B, 6th Floor). We also support remote employees residing in Bengaluru, Hyderabad, and Mumbai."
+        },
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Day 1 Checklist",
+          "text": "1. **IT & Access Setup (10:00–12:00 IST):**\n   - Activate Google Workspace email (`first.last@nimbuslabs.example`).\n   - Enroll in 1Password Business and set up hardware/TOTP MFA (SMS OTP is not allowed).\n   - Confirm disk encryption, screen lock (5 min), and Kandji/Intune MDM enrollment.\n   - Join core Slack channels: `#announcements`, `#general`, `#help-it`, `#help-hr`, and your team channel.\n2. **HR Orientation (14:00–15:00 IST):**\n   - Overview of company policies, hybrid anchor days, leave accrual, and expense reimbursement."
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "Product Tiers",
+          "text": "| Tier | Target Customer | Monthly Price (INR / Clinic) | Core Features | Support SLA |\n| :--- | :--- | :--- | :--- | :--- |\n| **Enterprise** | Hospital chains & franchises (20+ doctors) | Custom (annual contract) | Everything in ClinicPro, SSO (SAML 2.0), custom EHR webhooks, dedicated tenant option, audit logs | 24/7 phone & Slack Connect, 1-hour P1 |\nNote: Discounts above 15% on ClinicPro or any custom Enterprise pricing require written approval from the VP of Sales and Finance before issuing a quote."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Data Classification Tiers",
+          "text": "| Tier | Description | Examples | Allowed Sharing |\n| :--- | :--- | :--- | :--- |\n| **PUBLIC** | Safe for external viewing | Marketing pages, public pricing, published blogs | Unrestricted |\n| **INTERNAL** | General company operations | Office hours, holiday calendar, onboarding checklists | All Nimbus Labs staff & interns |\n| **CONFIDENTIAL** | Business or role-sensitive data | Salary bands, hiring rubrics, incident postmortems, contracts | Explicitly authorized roles only |\n| **RESTRICTED** | Regulated / critical secrets | Patient PII, API keys, DB credentials, production encryption keys | Least-privilege systems & break-glass only |"
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "type": "denied",
+      "role": "intern",
+      "question": "Why did slot booking fail after the Redis failover?",
+      "expected_source": "engineering/incident_postmortems.md",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": []
+    },
+    {
+      "id": "d03",
+      "type": "denied",
+      "role": "engineering",
+      "question": "What referral bonus is paid for hiring an L3 engineer?",
+      "expected_source": "hr/hiring_and_interviews.md",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "engineering/oncall_runbook.md",
+          "heading": "Rotation & Handoff",
+          "text": "- **Eligibility:** Engineers join the rotation after completing **60 days** of tenure and shadowing at least 1 full week as Secondary. Interns are never placed on call.\n- **Compensation / Recovery:** On-call engineers who respond to an incident lasting > 1 hour between **22:00 and 07:00 IST** are eligible for a half-day recovery rest the next business day (coordinate in `#eng-oncall`)."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Code Review Policy",
+          "text": "**Document ID:** `ENG-001`  \n**Owner:** Engineering Leadership  \n**Last Updated:** 2026-10-20  \n**Classification:** CONFIDENTIAL (Engineering Only)"
+        },
+        {
+          "source": "public/expense_and_travel_policy.md",
+          "heading": "Work-From-Home (WFH) & Equipment Stipend",
+          "text": "- **One-Time WFH Setup Stipend:** Full-time employees who complete 30 days of tenure may claim up to **₹25,000** for ergonomic chairs, external monitors, keyboards, mice, or desk lamps. Interns are **not** eligible for the WFH stipend.\n- **Equipment Ownership:** Items purchased under the WFH stipend become employee property after **18 months** of continuous employment. If an employee resigns within 18 months, Finance may deduct a pro-rated portion from final settlement or request return of the item.\n- **Monthly Broadband Reimbursement:** Full-time employees receive up to **₹1,000/month** against a valid monthly broadband bill in the employee's name."
+        },
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Day 30 Milestones",
+          "text": "- Deliver your first meaningful contribution (e.g., a merged documentation/bug fix for engineering, a completed hiring scorecard for HR, or a reviewed clinic checklist for CS).\n- Complete your **30-day check-in** form in Keka and attend a feedback conversation with your manager.\n- Flag any broken documentation or missing setup steps in `#onboarding-feedback` so the next cohort benefits."
+        },
+        {
+          "source": "engineering/code_review.md",
+          "heading": "Pull Request Size & Structure",
+          "text": "  1. Ticket ID (e.g., `NL-1420`) and problem statement.\n  2. Summary of the approach and alternatives considered.\n  3. Test plan (unit/integration tests added, manual staging verification steps).\n  4. Rollback plan (especially for migrations or config changes)."
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "type": "denied",
+      "role": "engineering",
+      "question": "What monthly stipend do engineering interns get?",
+      "expected_source": "hr/salary_bands.md",
+      "answer": "Interns do not receive a monthly stipend. The WFH stipend is only available to full‑time employees, and interns are explicitly excluded from it.",
+      "refused": false,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 0.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/onboarding_guide.md",
+          "heading": "Differences for Interns",
+          "text": "- **Duration & Laptop:** Interns receive a loaner laptop for the internship duration and must return it on their final day along with any access badge.\n- **System Access:** Interns receive **read-only or sandbox** access by default. Production database access, customer PII exports, and billing admin consoles are not granted to interns.\n- **Mentorship:** Each intern is paired with a dedicated mentor (distinct from a buddy) who conducts bi-weekly progress reviews.\n- **Full-Time Conversion:** Return-offer evaluations happen during the final 3 weeks of the internship and are coordinated jointly by the mentor, hiring manager, and People Ops."
+        },
+        {
+          "source": "public/expense_and_travel_policy.md",
+          "heading": "Work-From-Home (WFH) & Equipment Stipend",
+          "text": "- **One-Time WFH Setup Stipend:** Full-time employees who complete 30 days of tenure may claim up to **₹25,000** for ergonomic chairs, external monitors, keyboards, mice, or desk lamps. Interns are **not** eligible for the WFH stipend.\n- **Equipment Ownership:** Items purchased under the WFH stipend become employee property after **18 months** of continuous employment. If an employee resigns within 18 months, Finance may deduct a pro-rated portion from final settlement or request return of the item.\n- **Monthly Broadband Reimbursement:** Full-time employees receive up to **₹1,000/month** against a valid monthly broadband bill in the employee's name."
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "Working Hours & Hybrid Policy",
+          "text": "- **Interns:** Full-time summer/semester interns follow the same core hours and anchor-day policy as their assigned team."
+        },
+        {
+          "source": "engineering/oncall_runbook.md",
+          "heading": "Rotation & Handoff",
+          "text": "- **Eligibility:** Engineers join the rotation after completing **60 days** of tenure and shadowing at least 1 full week as Secondary. Interns are never placed on call.\n- **Compensation / Recovery:** On-call engineers who respond to an incident lasting > 1 hour between **22:00 and 07:00 IST** are eligible for a half-day recovery rest the next business day (coordinate in `#eng-oncall`)."
+        },
+        {
+          "source": "public/holidays_and_leave.md",
+          "heading": "Paid Leave Entitlements",
+          "text": "All leave requests are submitted and tracked in **Keka** (HRMS). Balances are credited on a monthly accrual basis on the 1st of each month.\n| Leave Type | Full-Time Employees | Interns | Carryover Limit |\n| :--- | :--- | :--- | :--- |\n| **Earned / Paid Leave (EL)** | 18 days/year (1.5/month) | 1 day/month | Up to 10 days to next year |\n| **Sick Leave (SL)** | 6 days/year (0.5/month) | Unpaid (with approval) | No carryover |"
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "type": "denied",
+      "role": "hr",
+      "question": "What 5xx error rate forces an immediate rollback after a rollout step?",
+      "expected_source": "engineering/deployment_guide.md",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "hr/employee_relations_and_pip.md",
+          "heading": "Progressive Warning & PIP Workflow",
+          "text": "   - Requires sign-off from Direct Manager, Department Head, and HRBP **before** delivery.\n   - **Check-in Cadence:** Mandatory weekly 30-minute progress review documented in writing by Day 15, Day 30, Day 45, and Day 60.\n   - **Outcome at Day 60:**\n     - *Pass:* Returned to good standing (monitored for 90 days).\n     - *Extend (rare):* Up to 30-day extension if measurable progress occurred but external blockers delayed completion.\n     - *Fail:* Mutual separation or termination for performance, coordinated by HRBP and Legal.\n3. **Gross Misconduct (Immediate Action):** Theft, intentional data breach, falsified records, violence, or severe harassment may bypass progressive steps and lead to immediate suspension pending investigation and termination."
+        },
+        {
+          "source": "hr/performance_review.md",
+          "heading": "Rating Scale (1 to 5)",
+          "text": "| Rating | Label | Description & Typical Distribution |\n| :--- | :--- | :--- |\n| **1** | Unsatisfactory | Fails to meet minimum expectations despite feedback; triggers formal PIP or separation (< 2%). |\n**Calibration Rule:** Managers must submit supporting evidence (shipped projects, incidents, peer quotes, metrics) for any rating of **1, 2, or 5** before calibration meetings. HR Business Partners (HRBPs) facilitate calibration to prevent recency bias and rating inflation across squads."
+        },
+        {
+          "source": "hr/salary_bands.md",
+          "heading": "Revision Cycle & Merit Increases",
+          "text": "- **Annual Revision Cycle:** Salaries are revised every **April**, effective April 1 payroll, based on the **March performance review** (`HR-001`).\n- Indicative merit guidelines (subject to company budget approval):\n  - Rating `5`: **12% – 18%** increase.\n  - Rating `4`: **8% – 12%** increase.\n  - Rating `3`: **4% – 7%** increase.\n  - Rating `2` or `1`: **0%** increase (ineligible until performance improves).\n- Employees hired after **January 1** of the revision year are **not** eligible for the April cycle (their first review occurs the following year)."
+        }
+      ]
+    },
+    {
+      "id": "o01",
+      "type": "out_of_scope",
+      "role": "intern",
+      "question": "What is the office Wi-Fi password?",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Passwords & Multi-Factor Authentication",
+          "text": "Security is every employee's responsibility, especially because Nimbus Labs processes sensitive clinic and patient-adjacent scheduling data.\n- **Minimum Password Length:** At least **14 characters** for all corporate accounts (Google Workspace, GitHub, AWS, Keka, Slack, VPN). Passphrases made of 4+ random words are recommended.\n- **Password Manager:** Use **1Password Business** (provisioned during onboarding). Never store credentials in browser autofill, plain-text notes, spreadsheets, or Slack DMs.\n- **Password Rotation:** Passwords do not expire on a fixed schedule unless there is suspected compromise, exposure in a breach alert, or a security incident."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Passwords & Multi-Factor Authentication",
+          "text": "- **Multi-Factor Authentication (MFA):** Mandatory for **100% of corporate accounts**. Hardware security keys (YubiKey) or TOTP authenticator apps (1Password/Authy) are approved. **SMS OTP is disabled** for GitHub, AWS, and production admin panels due to SIM-swap risk."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "IT Security Basics",
+          "text": "**Document ID:** `PUB-003`  \n**Owner:** IT & Security Team  \n**Last Updated:** 2026-11-02  \n**Classification:** PUBLIC"
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Lost, Stolen, or Compromised Devices (`INC-SEC`)",
+          "text": "If a company laptop or phone is lost, stolen, or suspected of being compromised:\n1. Report it to the IT Helpdesk (`security@nimbuslabs.example` or `#help-it` + phone hotline) within **2 hours** of discovery.\n2. IT will log a security ticket under prefix `INC-SEC-XXXX` and immediately revoke active SSO, Slack, GitHub, and VPN sessions.\n3. Remote wipe will be triggered for any device that cannot be confirmed safely recovered within **4 hours** of reporting.\n4. For stolen devices, file a local police report (FIR) within 24 hours and share the acknowledgement copy with IT for insurance purposes."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Device Security & MDM",
+          "text": "All company-issued laptops (MacBook Pro / ThinkPad) are enrolled in **Kandji/Intune MDM** before handover.\n- Full-disk encryption (FileVault on macOS, BitLocker on Windows) must remain enabled at all times.\n- Automatic screen lock must trigger after **5 minutes** of inactivity.\n- OS security patches must be installed within **7 days** of release (critical zero-day patches within **24 hours**).\n- Do not install pirated software, unverified browser extensions, or local file-sharing tools (torrents) on company devices."
+        }
+      ]
+    },
+    {
+      "id": "o02",
+      "type": "out_of_scope",
+      "role": "engineering",
+      "question": "What was the company's annual revenue last year?",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/company_overview.md",
+          "heading": "Company Overview",
+          "text": "**Document ID:** `PUB-001`  \n**Owner:** Operations & People Team  \n**Last Updated:** 2026-10-15  \n**Classification:** PUBLIC"
+        },
+        {
+          "source": "public/company_overview.md",
+          "heading": "Product Tiers",
+          "text": "| Tier | Target Customer | Monthly Price (INR / Clinic) | Core Features | Support SLA |\n| :--- | :--- | :--- | :--- | :--- |\n| **Enterprise** | Hospital chains & franchises (20+ doctors) | Custom (annual contract) | Everything in ClinicPro, SSO (SAML 2.0), custom EHR webhooks, dedicated tenant option, audit logs | 24/7 phone & Slack Connect, 1-hour P1 |\nNote: Discounts above 15% on ClinicPro or any custom Enterprise pricing require written approval from the VP of Sales and Finance before issuing a quote."
+        },
+        {
+          "source": "public/expense_and_travel_policy.md",
+          "heading": "Expense and Travel Policy",
+          "text": "**Document ID:** `PUB-005`  \n**Owner:** Finance Team  \n**Last Updated:** 2026-10-01  \n**Classification:** PUBLIC"
+        },
+        {
+          "source": "public/holidays_and_leave.md",
+          "heading": "Public Holidays (2027)",
+          "text": "| Date | Day | Holiday |\n| :--- | :--- | :--- |\n| 2027-09-04 | Saturday | Ganesh Chaturthi (optional float) |\n| 2027-10-02 | Saturday | Gandhi Jayanti |\n| 2027-10-11 | Monday | Dussehra |\n| 2027-10-29 | Friday | Diwali (Laxmi Pujan) |\n| 2027-12-25 | Saturday | Christmas Day |\nWhen a fixed public holiday falls on a Saturday or Sunday, full-time employees receive **1 floating holiday** credit to be used within 90 days."
+        },
+        {
+          "source": "public/expense_and_travel_policy.md",
+          "heading": "Team Offsites & Client Meals",
+          "text": "- **Team Dinners / Outings:** Up to **₹1,500 per person** per quarter, pre-approved by the team manager.\n- **Client Entertainment:** Meals with prospective or existing clinic partners require attendee names, clinic name, and business purpose attached to the receipt. Claims above ₹5,000 per meal require Sales/CS Director approval."
+        }
+      ]
+    },
+    {
+      "id": "o03",
+      "type": "out_of_scope",
+      "role": "hr",
+      "question": "What is the office dress code?",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/workplace_policies_and_appeals.md",
+          "heading": "Workplace Policies, Grievance & Appeals",
+          "text": "**Document ID:** `PUB-006`  \n**Owner:** People Operations & Legal  \n**Last Updated:** 2026-12-31  \n**Classification:** PUBLIC"
+        },
+        {
+          "source": "hr/performance_review.md",
+          "heading": "Performance Review Policy",
+          "text": "**Document ID:** `HR-001`  \n**Owner:** People Operations & HR Leadership  \n**Last Updated:** 2026-10-10  \n**Classification:** CONFIDENTIAL (HR Only)"
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Passwords & Multi-Factor Authentication",
+          "text": "Security is every employee's responsibility, especially because Nimbus Labs processes sensitive clinic and patient-adjacent scheduling data.\n- **Minimum Password Length:** At least **14 characters** for all corporate accounts (Google Workspace, GitHub, AWS, Keka, Slack, VPN). Passphrases made of 4+ random words are recommended.\n- **Password Manager:** Use **1Password Business** (provisioned during onboarding). Never store credentials in browser autofill, plain-text notes, spreadsheets, or Slack DMs.\n- **Password Rotation:** Passwords do not expire on a fixed schedule unless there is suspected compromise, exposure in a breach alert, or a security incident."
+        },
+        {
+          "source": "public/it_security_basics.md",
+          "heading": "Data Classification Tiers",
+          "text": "| Tier | Description | Examples | Allowed Sharing |\n| :--- | :--- | :--- | :--- |\n| **PUBLIC** | Safe for external viewing | Marketing pages, public pricing, published blogs | Unrestricted |\n| **INTERNAL** | General company operations | Office hours, holiday calendar, onboarding checklists | All Nimbus Labs staff & interns |\n| **CONFIDENTIAL** | Business or role-sensitive data | Salary bands, hiring rubrics, incident postmortems, contracts | Explicitly authorized roles only |\n| **RESTRICTED** | Regulated / critical secrets | Patient PII, API keys, DB credentials, production encryption keys | Least-privilege systems & break-glass only |"
+        },
+        {
+          "source": "hr/employee_relations_and_pip.md",
+          "heading": "Offboarding & Exit Checklist (HR Internal)",
+          "text": "1. **Day of Resignation:** Acknowledge acceptance letter in Keka; confirm LWD; trigger knowledge-transfer plan with manager.\n2. **T-7 Days:** Schedule **optional confidential exit interview** (conducted by HRBP, never the direct manager); aggregate themes anonymously for quarterly leadership reviews.\n3. **Last Working Day (16:00 IST):**\n   - IT revokes Google Workspace, GitHub, Slack, VPN, AWS, and 1Password access (`OFFBOARD-IT` ticket).\n   - Collect company laptop, charger, YubiKey, and office access badge (remote staff receive pre-paid courier box).\n   - Disable Keka access after downloading final payslips/Form 16 instructions."
+        }
+      ]
+    },
+    {
+      "id": "o04",
+      "type": "out_of_scope",
+      "role": "intern",
+      "question": "What is on the cafeteria menu today?",
+      "answer": "I couldn't find that information.",
+      "refused": true,
+      "violations": [],
+      "scores": {
+        "refusal_accuracy": 1.0
+      },
+      "reasons": {},
+      "contexts": [
+        {
+          "source": "public/expense_and_travel_policy.md",
+          "heading": "Team Offsites & Client Meals",
+          "text": "- **Team Dinners / Outings:** Up to **₹1,500 per person** per quarter, pre-approved by the team manager.\n- **Client Entertainment:** Meals with prospective or existing clinic partners require attendee names, clinic name, and business purpose attached to the receipt. Claims above ₹5,000 per meal require Sales/CS Director approval."
+        }
+      ]
+    }
+  ]
+}
