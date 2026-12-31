@@ -5,18 +5,11 @@
 **Last Updated:** 2026-11-05  
 **Classification:** CONFIDENTIAL (HR Only)
 
-## Confidential Grievance & Escalation Process
-Employees experiencing workplace conflict, policy violations, ethical concerns, or unfair treatment may escalate confidentially via:
-- Direct HRBP 1:1 meeting (booked privately in Keka).
-- Confidential alias: `ethics@nimbuslabs.example` (monitored solely by Head of HR and Legal Counsel).
-- **Retaliation Prohibition:** Any retaliation against an employee who raises a good-faith concern is grounds for immediate termination.
-- HR acknowledges all formal grievances within **2 business days** and aims to complete fact-finding investigations within **15 business days** (longer if external counsel is engaged).
+## Grievance & POSH Case Handling (HR Internal)
+Employee-facing reporting channels (`ethics@nimbuslabs.example`, `icc@nimbuslabs.example`), committee composition, non-retaliation guarantees, and SLAs are published in `PUB-006`.
 
-## POSH (Prevention of Sexual Harassment) Committee
-Nimbus Labs maintains a statutory **Internal Complaints Committee (ICC)** compliant with India's POSH Act (2013):
-- Chaired by a senior woman employee, with at least 50% female members and one external NGO/legal member.
-- Complaints may be filed confidentially to `icc@nimbuslabs.example`.
-- All proceedings, witness statements, and outcomes remain **strictly confidential** under law; records are locked in an access-restricted HR vault separate from standard personnel files.
+- **Confidential Records:** All POSH proceedings, witness statements, investigation notes, and outcomes are locked in an access-restricted HR/Legal vault separate from standard personnel files.
+- **External Counsel:** Escalate grievances involving senior leadership, statutory risk, or potential litigation to Legal Counsel before initiating fact-finding.
 
 ## Progressive Warning & PIP Workflow
 For performance or conduct concerns outside severe gross misconduct:

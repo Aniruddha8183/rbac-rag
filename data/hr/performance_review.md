@@ -42,5 +42,5 @@ Employees hired after **December 15** (for March) or **June 15** (for September)
 - Employees rated **`2`** receive a **30-day informal coaching plan** documented in Keka (not a formal PIP); failure to show measurable progress escalates to a formal 60-day PIP (see `HR-004` for detailed PIP workflow and documentation requirements).
 - Final PIP decisions require joint sign-off from the Direct Manager, Department Head, and HRBP before notifying the employee.
 
-## Appeals Process
-Employees who believe their rating contains factual errors or was affected by procedural unfairness may submit a written appeal to `hr-appeals@nimbuslabs.example` within **7 business days** of receiving their review. An uninvolved HRBP and a skip-level leader review the evidence and respond within **10 business days**.
+## Appeals Handling (HR Internal)
+Employee-facing appeal instructions and deadlines (`hr-appeals@nimbuslabs.example`, 7 business days to file, 10 business days to respond) are published in `PUB-006`. HRBPs must ensure the reviewing HRBP and skip-level leader were not part of the original calibration decision, and log the final outcome in the employee's confidential Keka file.
