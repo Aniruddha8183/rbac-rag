@@ -16,4 +16,4 @@ EMBEDDING_DIM = 384
 COLLECTION = "wiki_chunks"
 CHUNK_SIZE = 180     # tokens (model limit is 256)
 CHUNK_OVERLAP = 30   # tokens
-TOP_K = 5
+TOP_K = 8
